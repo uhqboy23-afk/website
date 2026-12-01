@@ -3,6 +3,7 @@
 > 16 commandes racine, **136 commandes/sous-commandes**.
 > Les réponses sensibles (clés, exports, sauvegardes, informations personnelles) sont **éphémères**.
 > Les clés ne sont jamais affichées publiquement : seules les clés gagnées en giveaway sont envoyées en DM.
+> Les mêmes commandes existent avec les préfixes `a!` et `m!` (réponses **publiques**) : `a!help`, `m!stock`, `a!key gen quantite=5 produit=robrun duree=30j`. Pour les actions sensibles, privilégier les slash commands.
 
 ## Hiérarchie
 
