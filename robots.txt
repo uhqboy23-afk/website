@@ -1,0 +1,11 @@
+# MIZAK PALACE — robots.txt
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /compte.html
+Disallow: /connexion.html
+Disallow: /inscription.html
+Disallow: /panier.html
+Disallow: /commande.html
+
+Sitemap: https://mizak.gg/sitemap.xml

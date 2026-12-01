@@ -1,0 +1,24 @@
+{
+  "name": "mizak-palace",
+  "version": "2.3.0",
+  "private": true,
+  "description": "MIZAK PALACE — site vitrine, console admin, API de licences, hébergement loader et bot Discord.",
+  "type": "commonjs",
+  "main": "mizak-palace/bot.js",
+  "scripts": {
+    "start": "node mizak-palace/bot.js",
+    "dev": "node --watch mizak-palace/bot.js",
+    "deploy:commands": "node mizak-palace/bot/deploy-commands.js",
+    "db:init": "node mizak-palace/db.js",
+    "check": "node --check mizak-palace/server.js && node --check mizak-palace/db.js && node --check mizak-palace/bot.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "discord.js": "^14.21.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

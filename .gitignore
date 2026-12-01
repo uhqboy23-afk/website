@@ -1,0 +1,28 @@
+# Dépendances
+node_modules/
+mizak-palace/node_modules/
+
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+mizak-palace/.env
+mizak-palace/.env.*
+!mizak-palace/.env.example
+
+# Base SQLite, sauvegardes et fichiers uploadés
+mizak-palace/data/*.db
+mizak-palace/data/*.db-shm
+mizak-palace/data/*.db-wal
+mizak-palace/data/backups/
+mizak-palace/data/uploads/
+data/
+uploads/
+
+# Logs et divers
+*.log
+.DS_Store
+Thumbs.db
+
+# Reference externe (non publiee)
+Exemple/

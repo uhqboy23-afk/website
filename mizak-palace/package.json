@@ -1,0 +1,23 @@
+{
+  "name": "mizak-palace",
+  "version": "2.3.0",
+  "description": "MIZAK PALACE - Bot Discord complet de gestion de licences, giveaways, tickets et revendeurs.",
+  "type": "commonjs",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js",
+    "dev": "node --watch bot.js",
+    "deploy": "node bot/deploy-commands.js",
+    "db:init": "node db.js",
+    "check": "node tools/check.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "discord.js": "^14.21.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
