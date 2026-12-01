@@ -1,0 +1,269 @@
+[
+  {
+    "slug": "robrun-lifetime",
+    "game": "robrun",
+    "name": "Mizak RobRun",
+    "edition": "Édition Lifetime",
+    "status": "undetected",
+    "prices": {
+      "life": 9.99
+    },
+    "badge": "Best-seller",
+    "badgeTone": "accent",
+    "tagline": "L’ESP externe complet pour ROB RUN. Un paiement, accès à vie.",
+    "description": "ESP joueurs, squelettes, loot, véhicules et distances dans un overlay externe, sans clé et sans abonnement. Le build le plus vendu de Mizak Palace, mis à jour à chaque patch de ROB RUN.",
+    "image": "assets/img/covers/robrun.svg"
+  },
+  {
+    "slug": "cs2-pro",
+    "game": "cs2",
+    "name": "Mizak CS2",
+    "edition": "Édition Pro",
+    "status": "undetected",
+    "prices": {
+      "day": 9.99,
+      "week": 24.99,
+      "month": 49.99,
+      "life": 89.99
+    },
+    "badge": "Top ventes",
+    "badgeTone": "blue",
+    "tagline": "Le pack complet pour dominer le matchmaking, sans compromis.",
+    "description": "Aimbot, ESP, radar et triggerbot réunis dans un loader privé optimisé pour VAC. Une configuration pensée pour le jeu compétitif, avec un rendu visuel discret et des réglages fins.",
+    "image": "assets/img/covers/cs2.svg"
+  },
+  {
+    "slug": "cs2-lite",
+    "game": "cs2",
+    "name": "Mizak CS2",
+    "edition": "Édition Lite",
+    "status": "updating",
+    "prices": {
+      "day": 6.99,
+      "week": 17.99,
+      "month": 34.99,
+      "life": 59.99
+    },
+    "badge": "",
+    "badgeTone": "",
+    "tagline": "L’essentiel pour progresser, à prix léger.",
+    "description": "Une version allégée de notre build CS2 : ESP, radar et triggerbot, sans aimbot. Idéale pour découvrir le produit ou jouer avec un maximum de discrétion.",
+    "image": "assets/img/covers/cs2.svg"
+  },
+  {
+    "slug": "valorant-vanguard",
+    "game": "valorant",
+    "name": "Mizak Valorant",
+    "edition": "Vanguard Safe",
+    "status": "undetected",
+    "prices": {
+      "day": 14.99,
+      "week": 34.99,
+      "month": 69.99,
+      "life": 119.99
+    },
+    "badge": "Nouveau",
+    "badgeTone": "blue",
+    "tagline": "Un build dédié à Vanguard, pensé pour le classé.",
+    "description": "ESP, radar et aimbot finement réglables, avec un bypass Vanguard mis à jour en continu. Une approche discrète pour le jeu en équipe.",
+    "image": "assets/img/covers/valorant.svg"
+  },
+  {
+    "slug": "fortnite-ch7",
+    "game": "fortnite",
+    "name": "Mizak Fortnite",
+    "edition": "Chapter 7",
+    "status": "undetected",
+    "prices": {
+      "day": 9.99,
+      "week": 22.99,
+      "month": 44.99,
+      "life": 79.99
+    },
+    "badge": "Populaire",
+    "badgeTone": "yellow",
+    "tagline": "ESP, aimbot et radar pour le chapitre en cours.",
+    "description": "Un build Fortnite maintenu à jour pour le chapitre 7 : ESP complet, aimbot réglable et radar, avec un loader simple à utiliser.",
+    "image": "assets/img/covers/fortnite.svg"
+  },
+  {
+    "slug": "warzone-ricochet",
+    "game": "warzone",
+    "name": "Mizak Warzone",
+    "edition": "Ricochet",
+    "status": "undetected",
+    "prices": {
+      "day": 11.99,
+      "week": 27.99,
+      "month": 54.99,
+      "life": 94.99
+    },
+    "badge": "Populaire",
+    "badgeTone": "yellow",
+    "tagline": "La lecture de jeu ultime pour Warzone.",
+    "description": "ESP, radar, aimbot et contrôle du recul, avec un bypass Ricochet dédié. Conçu pour les parties en escouade et le grind des camos.",
+    "image": "assets/img/covers/warzone.svg"
+  },
+  {
+    "slug": "warzone-lite",
+    "game": "warzone",
+    "name": "Mizak Warzone",
+    "edition": "Lite",
+    "status": "undetected",
+    "prices": {
+      "day": 7.99,
+      "week": 19.99,
+      "month": 39.99,
+      "life": 69.99
+    },
+    "badge": "",
+    "badgeTone": "",
+    "tagline": "ESP et radar, sans aimbot.",
+    "description": "Une version allégée pour ceux qui veulent uniquement la lecture de jeu : ESP, radar et alertes de proximité, sans aimbot.",
+    "image": "assets/img/covers/warzone.svg"
+  },
+  {
+    "slug": "rust-legacy",
+    "game": "rust",
+    "name": "Mizak Rust",
+    "edition": "Legacy",
+    "status": "undetected",
+    "prices": {
+      "day": 12.99,
+      "week": 29.99,
+      "month": 59.99,
+      "life": 99.99
+    },
+    "badge": "Demande explosive",
+    "badgeTone": "red",
+    "tagline": "Loot ESP, raid assist et PvP sans limites.",
+    "description": "ESP loot, conteneurs, joueurs et véhicules, avec un aimbot et un contrôle du recul adaptés à Rust. Un build pensé pour les wipes compétitifs.",
+    "image": "assets/img/covers/rust.svg"
+  },
+  {
+    "slug": "gta-online",
+    "game": "gta",
+    "name": "Mizak GTA V",
+    "edition": "Online",
+    "status": "undetected",
+    "prices": {
+      "day": 9.99,
+      "week": 19.99,
+      "month": 39.99,
+      "life": 69.99
+    },
+    "badge": "",
+    "badgeTone": "",
+    "tagline": "Le menu complet pour Los Santos.",
+    "description": "Un menu riche pour GTA Online : ESP, télépagination, véhicules, protection et bien plus. Une expérience solo avant tout.",
+    "image": "assets/img/covers/gta.svg"
+  },
+  {
+    "slug": "apex-eac",
+    "game": "apex",
+    "name": "Mizak Apex",
+    "edition": "EAC",
+    "status": "undetected",
+    "prices": {
+      "day": 10.99,
+      "week": 24.99,
+      "month": 49.99,
+      "life": 84.99
+    },
+    "badge": "",
+    "badgeTone": "",
+    "tagline": "Un aimbot fluide pour les Legends.",
+    "description": "ESP, radar et aimbot avec un bypass Easy Anti-Cheat dédié. Réglages pensés pour le mouvement rapide d’Apex Legends.",
+    "image": "assets/img/covers/apex.svg"
+  },
+  {
+    "slug": "tarkov-eft",
+    "game": "tarkov",
+    "name": "Mizak Tarkov",
+    "edition": "EFT",
+    "status": "undetected",
+    "prices": {
+      "day": 14.99,
+      "week": 32.99,
+      "month": 64.99,
+      "life": 109.99
+    },
+    "badge": "Demande explosive",
+    "badgeTone": "red",
+    "tagline": "Loot ESP, extraction et raids rentables.",
+    "description": "ESP loot, conteneurs, joueurs et extracts pour Escape from Tarkov. Un build pensé pour les raids et le grind.",
+    "image": "assets/img/covers/tarkov.svg"
+  },
+  {
+    "slug": "r6-battleye",
+    "game": "r6",
+    "name": "Mizak R6",
+    "edition": "BattlEye",
+    "status": "maintenance",
+    "prices": {
+      "day": 10.99,
+      "week": 25.99,
+      "month": 49.99,
+      "life": 84.99
+    },
+    "badge": "",
+    "badgeTone": "",
+    "tagline": "ESP et aimbot pour la défense et l’attaque.",
+    "description": "Un build Rainbow Six Siege avec ESP, radar et aimbot, conçu pour les rounds rapides et les duels de précision.",
+    "image": "assets/img/covers/r6.svg"
+  },
+  {
+    "slug": "finals-embark",
+    "game": "finals",
+    "name": "Mizak The Finals",
+    "edition": "Embark",
+    "status": "undetected",
+    "prices": {
+      "day": 9.99,
+      "week": 22.99,
+      "month": 44.99,
+      "life": 79.99
+    },
+    "badge": "Nouveau",
+    "badgeTone": "blue",
+    "tagline": "ESP et aimbot pour le chaos des arènes.",
+    "description": "Un build pour The Finals avec ESP, radar et aimbot, pensé pour les parties rapides et les objectifs.",
+    "image": "assets/img/covers/finals.svg"
+  },
+  {
+    "slug": "pubg-battlegrounds",
+    "game": "pubg",
+    "name": "Mizak PUBG",
+    "edition": "Battlegrounds",
+    "status": "undetected",
+    "prices": {
+      "day": 8.99,
+      "week": 19.99,
+      "month": 39.99,
+      "life": 69.99
+    },
+    "badge": "",
+    "badgeTone": "",
+    "tagline": "ESP et radar pour survivre plus longtemps.",
+    "description": "ESP joueurs, loot et véhicules, radar et aimbot pour PUBG: Battlegrounds. Un build stable et discret.",
+    "image": "assets/img/covers/pubg.svg"
+  },
+  {
+    "slug": "dbd-unlock",
+    "game": "dbd",
+    "name": "Mizak DBD",
+    "edition": "Unlock All",
+    "status": "updating",
+    "prices": {
+      "day": 7.99,
+      "week": 17.99,
+      "month": 34.99,
+      "life": 59.99
+    },
+    "badge": "Nouveau",
+    "badgeTone": "blue",
+    "tagline": "Débloquez tout, sans grind.",
+    "description": "Unlock all, ESP et informations utiles pour Dead by Daylight. Un build simple pour profiter du contenu.",
+    "image": "assets/img/covers/dbd.svg"
+  }
+]

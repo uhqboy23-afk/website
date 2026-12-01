@@ -1,6 +1,7 @@
 node_modules/
 .env
-data/
+data/*
+!data/site-products.json
 *.log
 *.db
 *.db-shm
