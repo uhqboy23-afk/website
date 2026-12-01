@@ -2506,7 +2506,8 @@
   }
 
   function copyFileLink(file) {
-    const url = window.location.origin + (file.downloadUrl || "/api/v1/loader/files/" + file.id + "/download");
+    const origin = window.MIZAK_API_ORIGIN || window.location.origin;
+    const url = origin + (file.downloadUrl || "/api/v1/loader/files/" + file.id + "/download");
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(function () {
         M.toast("Lien copié", "Collez-le dans le loader. Le navigateur seul ne peut pas télécharger ce fichier.");

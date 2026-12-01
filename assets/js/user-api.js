@@ -5,7 +5,9 @@
 (function () {
   "use strict";
 
-  const BASE = "/api/v1";
+  const API_ORIGIN =
+    typeof window.MIZAK_API_ORIGIN === "string" ? window.MIZAK_API_ORIGIN : "";
+  const BASE = API_ORIGIN + "/api/v1";
   const TOKEN_KEY = "mizak_user_token_v1";
   let available = false;
 

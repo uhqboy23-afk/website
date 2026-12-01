@@ -6,6 +6,21 @@
 (function () {
   "use strict";
 
+  // Sur GitHub Pages, le site statique reste servi par GitHub mais l'API
+  // (produits live, comptes, admin, loader) reste hebergee sur Railway.
+  const GITHUB_PAGES = /(^|\.)github\.io$/i.test(window.location.hostname);
+  const API_ORIGIN =
+    typeof window.MIZAK_API_ORIGIN === "string"
+      ? window.MIZAK_API_ORIGIN
+      : GITHUB_PAGES
+        ? "https://mizak.up.railway.app"
+        : "";
+  window.MIZAK_API_ORIGIN = API_ORIGIN;
+
+  function apiUrl(path) {
+    return API_ORIGIN + path;
+  }
+
   const emblems = {
     crosshair:
       '<circle cx="24" cy="24" r="10"/><path d="M24 3v9M24 36v9M3 24h9M36 24h9"/><circle cx="24" cy="24" r="2.4" fill="currentColor" stroke="none"/>',
@@ -1452,7 +1467,7 @@
   function connectLiveStream() {
     if (!liveEnabled || liveStream || typeof EventSource === "undefined") return;
     try {
-      liveStream = new EventSource("/api/v1/products/stream");
+      liveStream = new EventSource(apiUrl("/api/v1/products/stream"));
       liveStream.addEventListener("products", function (event) {
         try {
           const data = JSON.parse(event.data);
@@ -1476,7 +1491,7 @@
   function refreshLive() {
     if (typeof window.fetch !== "function") return Promise.resolve(false);
     return window
-      .fetch("/api/v1/products", { cache: "no-store", headers: { Accept: "application/json" } })
+      .fetch(apiUrl("/api/v1/products"), { cache: "no-store", headers: { Accept: "application/json" } })
       .then(function (response) {
         if (!response.ok) return null;
         const type = response.headers.get("content-type") || "";
