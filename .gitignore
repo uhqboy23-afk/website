@@ -16,8 +16,8 @@ mizak-palace/data/*.db-shm
 mizak-palace/data/*.db-wal
 mizak-palace/data/backups/
 mizak-palace/data/uploads/
-data/
-uploads/
+/data/
+/uploads/
 
 # Logs et divers
 *.log
