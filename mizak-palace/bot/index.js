@@ -208,12 +208,22 @@ async function startBot() {
       } catch (retryError) {
         console.error('[BOT] Connexion impossible :', retryError.message);
         console.warn('[BOT] Vérifie DISCORD_TOKEN et les intents. Le site et l’API continuent de tourner.');
+        try {
+          client.destroy();
+        } catch {
+          /* déjà arrêté */
+        }
         return null;
       }
     }
 
     console.error('[BOT] Connexion impossible :', err.message);
     console.warn('[BOT] Vérifie DISCORD_TOKEN et les intents. Le site et l’API continuent de tourner.');
+    try {
+      client.destroy();
+    } catch {
+      /* déjà arrêté */
+    }
     return null;
   }
 }
