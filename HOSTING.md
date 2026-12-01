@@ -65,7 +65,13 @@ Pour le mode complet, un VPS avec Node.js ≥ 18 est nécessaire (Express + SQLi
 
 ## 6. GitHub Pages
 
-Le site fonctionne tel quel, mais `.htaccess` est ignoré. Les liens `.html` restent valides. Pour un domaine personnalisé, ajouter un fichier `CNAME` contenant le domaine. Comme Netlify/Vercel, GitHub Pages ne fournit ni API ni base de données.
+Le dépôt publie automatiquement le site statique sur GitHub Pages via `.github/workflows/pages.yml` :
+
+- URL : <https://uhqboy23-afk.github.io/website/>
+- Le workflow copie les pages HTML, `assets/`, `robots.txt` et `sitemap.xml` dans l’artefact Pages.
+- L’API reste sur Railway : `assets/js/data.js` détecte `github.io` et pointe les appels `/api/v1/*` vers `https://mizak.up.railway.app`. La console admin et l’espace client fonctionnent donc aussi depuis Pages, tant que Railway est en ligne et que `CORS_ORIGIN` autorise l’origine (par défaut `*`).
+- Pour un domaine personnalisé, ajouter un fichier `CNAME` et définir `window.MIZAK_API_ORIGIN = "https://mizak.up.railway.app"` avant le chargement de `data.js`, ou adapter la détection dans `data.js`.
+- `.htaccess` est ignoré ; les liens `.html` restent valides.
 
 ## 7. Administration
 
