@@ -832,6 +832,16 @@ function createApp() {
       users: users.total,
       files: db.loaderFileStats().total,
       streamClients: streamClients.size,
+      bot: {
+        configured: Boolean(process.env.DISCORD_TOKEN),
+        prefixEnabled: !['0', 'false', 'no', 'non', 'off', 'disabled'].includes(
+          String(process.env.PREFIX_ENABLED || 'true').trim().toLowerCase()
+        ),
+        prefixes: String(process.env.BOT_PREFIXES || 'a!,m!')
+          .split(',')
+          .map((prefix) => prefix.trim())
+          .filter(Boolean),
+      },
     });
   });
 
