@@ -842,6 +842,13 @@ function createApp() {
           .map((prefix) => prefix.trim())
           .filter(Boolean),
       },
+      loader: {
+        configured: Boolean(LOADER_KEY),
+        keyLength: LOADER_KEY.length,
+        fingerprint: LOADER_KEY
+          ? crypto.createHash('sha256').update(LOADER_KEY).digest('hex').slice(0, 8)
+          : null,
+      },
     });
   });
 
@@ -1706,6 +1713,12 @@ function startServer() {
   const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`[API] MIZAK PALACE en ecoute sur http://0.0.0.0:${PORT}`);
     console.log(`[SITE] Dossier servi : ${SITE_DIR}`);
+    if (LOADER_KEY) {
+      const fingerprint = crypto.createHash('sha256').update(LOADER_KEY).digest('hex').slice(0, 8);
+      console.log(`[LOADER] Cle configuree (${LOADER_KEY.length} caracteres, empreinte ${fingerprint}).`);
+    } else {
+      console.warn('[LOADER] LOADER_KEY absente : les telechargements loader sont desactives.');
+    }
   });
   server.on('error', (err) => console.error('[API] Erreur serveur :', err.message));
   server.on('close', () => {
