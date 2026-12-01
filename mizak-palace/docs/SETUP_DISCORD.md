@@ -12,8 +12,10 @@ Guide de mise en place du serveur, des rôles, des salons et des réglages initi
 4. Onglet **General Information** → copie l'**Application ID** dans `CLIENT_ID`.
 5. Onglet **Bot** → **Privileged Gateway Intents** :
    - ✅ **Server Members Intent** (obligatoire : rôles, arrivées, anti-raid)
-   - ❌ Message Content Intent (inutile, le bot fonctionne en slash commands)
+   - ✅ **Message Content Intent** (obligatoire pour les préfixes `a!` et `m!`)
    - ❌ Presence Intent (inutile)
+
+> Si **Message Content Intent** reste désactivé, le bot bascule automatiquement en mode slash commands uniquement : `a!` et `m!` ne répondent pas, mais `/help`, `/key`, etc. continuent de fonctionner.
 
 > Ne partage jamais le token. S'il fuite, régénère-le immédiatement.
 

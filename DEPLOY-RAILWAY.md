@@ -98,8 +98,29 @@ Service → **Variables** → ajouter les variables suivantes.
 | `CLIENT_ID` | Application ID Discord |
 | `GUILD_ID` | Serveur où enregistrer les slash commands |
 | `OWNER_IDS` | IDs Discord OWNER, séparés par des virgules |
+| `PREFIX_ENABLED` | `true` pour activer `a!` et `m!` (défaut : `true`) |
+| `BOT_PREFIXES` | Préfixes acceptés, séparés par des virgules (défaut : `a!,m!`) |
 
 Si `DISCORD_TOKEN` est absent, le bot est désactivé mais **le site et l'API continuent de tourner**.
+
+#### Préfixes `a!` et `m!`
+
+Le bot accepte les commandes par message en plus des slash commands :
+
+```text
+a!help
+a!stock
+a!redeem TA-CLE
+a!key gen quantite=5 produit=robrun duree=30j
+m!mykey
+```
+
+Deux intents sont nécessaires dans le **portail développeur Discord → Bot → Privileged Gateway Intents** :
+
+- **Server Members Intent** (déjà requis pour le bot)
+- **Message Content Intent** (obligatoire pour lire `a!...` et `m!...`)
+
+Si `Message Content Intent` n'est pas activé, le bot redémarre automatiquement en mode slash uniquement : le site, l'API et les slash commands continuent de fonctionner, mais les préfixes restent inactifs. Les réponses aux préfixes sont publiques ; pour les commandes sensibles (clés, stock, configuration), utiliser les slash commands.
 
 ### Générer les secrets
 
@@ -154,7 +175,7 @@ L'API n'est pas joignable depuis le navigateur. Vérifier :
 ## 7. Bot Discord
 
 1. Créer l'application sur le [portail développeur Discord](https://discord.com/developers/applications).
-2. Activer **Server Members Intent**.
+2. Activer **Server Members Intent** et **Message Content Intent** (ce dernier pour `a!` et `m!`).
 3. Inviter le bot avec les scopes `bot` + `applications.commands`.
 4. Renseigner `DISCORD_TOKEN`, `CLIENT_ID`, `GUILD_ID`, `OWNER_IDS` sur Railway.
 5. Redéployer : le bot enregistre les commandes à la connexion.

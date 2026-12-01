@@ -187,6 +187,8 @@ Le bot :
 | `CLIENT_ID` | Recommandé | Application ID Discord |
 | `GUILD_ID` | Recommandé | Serveur principal ; commandes enregistrées en guild |
 | `OWNER_IDS` | Recommandé | IDs Discord OWNER, séparés par des virgules |
+| `PREFIX_ENABLED` | Non | `true` pour activer `a!` et `m!` (défaut : `true`) ; nécessite l'intent Message Content |
+| `BOT_PREFIXES` | Non | Préfixes acceptés, séparés par des virgules (défaut : `a!,m!`) |
 | `PORT` | Non | Port de l'API (défaut `3000`) |
 | `API_ENABLED` | Non | `false` pour désactiver l'API |
 | `API_SECRET` | Oui (API) | Secret HMAC des tokens de licence et de session |
@@ -222,6 +224,8 @@ Liste complète avec niveaux : [`docs/COMMANDS.md`](docs/COMMANDS.md).
 | `/config` | 22 | Rôles, salons, maintenance, backup, anti-raid |
 | `/utility` | 8 | Panneau, embed, annonce, sondage, stats, help |
 | Client | 6 | `/redeem` `/mykey` `/reset` `/mystatus` `/verify` `/support` |
+
+Les commandes sont aussi disponibles avec les préfixes **`a!`** et **`m!`** (ex. `a!help`, `m!stock`, `a!key gen quantite=5 produit=robrun duree=30j`). Il faut activer **Message Content Intent** dans le portail Discord ; sinon le bot reste en slash commands uniquement.
 
 ---
 

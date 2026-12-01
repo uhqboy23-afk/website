@@ -7,4 +7,6 @@ const { startBot } = require('./bot/index');
 
 console.log('[MIZAK] Démarrage de MIZAK PALACE...');
 startServer();
-startBot();
+startBot().catch((error) => {
+  console.error('[BOT] Démarrage impossible :', error);
+});

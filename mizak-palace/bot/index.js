@@ -22,13 +22,9 @@ const tickets = require('./lib/tickets');
 const utility = require('./commands/utility');
 const security = require('./lib/security');
 const scheduler = require('./lib/scheduler');
+const { handlePrefixMessage, getPrefixes, prefixesEnabled } = require('./lib/prefix');
 
-const client = new Client({
-  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers],
-  partials: [Partials.Channel, Partials.GuildMember],
-});
-
-client.commands = new Collection();
+let client = null;
 
 const cooldowns = new Map();
 const spamTracker = new Map();
@@ -68,55 +64,78 @@ async function safeError(interaction, message, title = 'Erreur') {
   }
 }
 
-async function registerCommands() {
-  const commandData = client.commands.size
-    ? [...client.commands.values()].map((command) => command.data.toJSON())
+async function registerCommands(activeClient = client) {
+  if (!activeClient) return;
+  const commandData = activeClient.commands.size
+    ? [...activeClient.commands.values()].map((command) => command.data.toJSON())
     : loadCommands().commandData;
   const guildId = process.env.GUILD_ID;
   try {
     if (guildId) {
-      await client.application.commands.set(commandData, guildId);
+      await activeClient.application.commands.set(commandData, guildId);
       console.log(`[COMMANDES] ${commandData.length} commandes enregistrées sur le serveur ${guildId}.`);
     } else {
-      for (const guild of client.guilds.cache.values()) {
-        await client.application.commands.set(commandData, guild.id);
+      for (const guild of activeClient.guilds.cache.values()) {
+        await activeClient.application.commands.set(commandData, guild.id);
         console.log(`[COMMANDES] ${commandData.length} commandes enregistrées sur ${guild.name}.`);
       }
     }
     // Nettoyage des anciennes commandes globales pour éviter les doublons.
-    await client.application.commands.set([]).catch(() => {});
+    await activeClient.application.commands.set([]).catch(() => {});
   } catch (err) {
     console.error('[COMMANDES] Enregistrement impossible :', err.message);
   }
 }
 
-function startBot() {
-  const token = process.env.DISCORD_TOKEN;
-  if (!token) {
-    console.warn('[BOT] DISCORD_TOKEN manquant : le bot Discord est desactive, l’API continue de tourner.');
-    return null;
+function buildIntents(withPrefixes) {
+  const intents = [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers];
+  if (withPrefixes) {
+    intents.push(GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent);
   }
+  return intents;
+}
 
-  const { commands } = loadCommands();
-  client.commands = commands;
-  console.log(`[BOT] ${commands.size} commandes chargées.`);
+function isDisallowedIntents(error) {
+  const code = error?.code ?? error?.rawError?.code;
+  return code === 4014 || /disallowed intents?/i.test(String(error?.message || ''));
+}
 
-  client.once(Events.ClientReady, async (readyClient) => {
+function createBotClient(withPrefixes) {
+  const bot = new Client({
+    intents: buildIntents(withPrefixes),
+    partials: [Partials.Channel, Partials.GuildMember],
+  });
+  bot.commands = new Collection();
+  bot.prefixEnabled = withPrefixes;
+  return bot;
+}
+
+function attachHandlers(activeClient) {
+  activeClient.once(Events.ClientReady, async (readyClient) => {
+    const prefix = getPrefixes()[0];
     console.log('================================================');
     console.log(`  MIZAK PALACE connecté : ${readyClient.user.tag}`);
     console.log(`  Serveurs : ${readyClient.guilds.cache.size}`);
-    console.log(`  Commandes : ${commands.size}`);
+    console.log(`  Commandes : ${activeClient.commands.size}`);
+    console.log(`  Préfixes : ${activeClient.prefixEnabled ? getPrefixes().join(' ') : 'désactivés'}`);
     console.log('================================================');
     readyClient.user.setPresence({
-      activities: [{ name: 'MIZAK PALACE • /help', type: 3 }],
+      activities: [
+        {
+          name: activeClient.prefixEnabled
+            ? `MIZAK PALACE • /help ou ${prefix}help`
+            : 'MIZAK PALACE • /help',
+          type: 3,
+        },
+      ],
       status: 'online',
     });
-    await registerCommands();
+    await registerCommands(activeClient);
     scheduler.startScheduler(readyClient);
     security.updateStatusEmbed(readyClient).catch(() => {});
   });
 
-  client.on(Events.InteractionCreate, async (interaction) => {
+  activeClient.on(Events.InteractionCreate, async (interaction) => {
     try {
       if (interaction.isChatInputCommand()) return await handleCommand(interaction);
       if (interaction.isAutocomplete()) return await handleAutocomplete(interaction);
@@ -129,19 +148,74 @@ function startBot() {
     }
   });
 
-  client.on(Events.GuildMemberAdd, (member) => {
-    security.handleMemberAdd(client, member).catch((err) => console.error('[ARRIVEE]', err.message));
+  activeClient.on(Events.GuildMemberAdd, (member) => {
+    security.handleMemberAdd(activeClient, member).catch((err) => console.error('[ARRIVEE]', err.message));
   });
 
-  client.on(Events.Error, (err) => console.error('[DISCORD]', err.message));
-  client.on(Events.Warn, (info) => console.warn('[DISCORD]', info));
+  activeClient.on(Events.Error, (err) => console.error('[DISCORD]', err.message));
+  activeClient.on(Events.Warn, (info) => console.warn('[DISCORD]', info));
 
-  client.login(token).catch((err) => {
+  if (activeClient.prefixEnabled) {
+    activeClient.on(Events.MessageCreate, (message) => {
+      handlePrefixMessage(activeClient, message, (interaction) => handleCommand(interaction)).catch((err) =>
+        console.error('[PREFIX] Erreur non gérée :', err)
+      );
+    });
+  }
+}
+
+async function startBot() {
+  const token = process.env.DISCORD_TOKEN;
+  if (!token) {
+    console.warn('[BOT] DISCORD_TOKEN manquant : le bot Discord est desactive, l’API continue de tourner.');
+    return null;
+  }
+
+  const { commands } = loadCommands();
+  console.log(`[BOT] ${commands.size} commandes chargées.`);
+
+  let withPrefixes = prefixesEnabled();
+  client = createBotClient(withPrefixes);
+  client.commands = commands;
+  attachHandlers(client);
+  console.log(`[BOT] Préfixes ${withPrefixes ? `activés (${getPrefixes().join(' ')})` : 'désactivés'}.`);
+
+  try {
+    await client.login(token);
+    return client;
+  } catch (err) {
+    // L'intent privilégié « Message Content » n'est pas activé dans le portail
+    // Discord : on relance le bot sans les préfixes pour conserver les slash
+    // commands et ne jamais couper le site ni l'API.
+    if (withPrefixes && isDisallowedIntents(err)) {
+      console.warn(
+        '[BOT] Message Content Intent non autorisé : redémarrage en mode slash uniquement. Active l’intent « Message Content » dans le portail Discord puis redémarre pour a! et m!.'
+      );
+      try {
+        client.destroy();
+      } catch {
+        /* déjà arrêté */
+      }
+
+      withPrefixes = false;
+      client = createBotClient(false);
+      client.commands = commands;
+      attachHandlers(client);
+
+      try {
+        await client.login(token);
+        return client;
+      } catch (retryError) {
+        console.error('[BOT] Connexion impossible :', retryError.message);
+        console.warn('[BOT] Vérifie DISCORD_TOKEN et les intents. Le site et l’API continuent de tourner.');
+        return null;
+      }
+    }
+
     console.error('[BOT] Connexion impossible :', err.message);
-    process.exit(1);
-  });
-
-  return client;
+    console.warn('[BOT] Vérifie DISCORD_TOKEN et les intents. Le site et l’API continuent de tourner.');
+    return null;
+  }
 }
 
 async function handleCommand(interaction) {
@@ -155,8 +229,14 @@ async function handleCommand(interaction) {
   const spamWait = checkSpam(interaction.user.id);
   if (spamWait > 0) return safeError(interaction, `Anti-spam : attends **${spamWait}s** avant de réutiliser une commande.`, 'Doucement !');
 
+  const invocation = interaction.isPrefix
+    ? `${interaction.prefixUsed}${interaction.invokedAs || interaction.commandName}${
+        interaction.subcommandUsed ? ` ${interaction.subcommandUsed}` : ''
+      }`
+    : `/${interaction.commandName}`;
+
   const cooldown = checkCooldown(interaction.user.id, interaction.commandName, command.cooldown ?? 3);
-  if (cooldown > 0) return safeError(interaction, `Patiente encore **${cooldown}s** avant de réutiliser \`/${interaction.commandName}\`.`, 'Cooldown');
+  if (cooldown > 0) return safeError(interaction, `Patiente encore **${cooldown}s** avant de réutiliser \`${invocation}\`.`, 'Cooldown');
 
   const allowed = await requireLevel(interaction, command.level || 'CLIENT');
   if (!allowed) return;
@@ -164,7 +244,14 @@ async function handleCommand(interaction) {
   try {
     await command.execute(interaction);
   } catch (err) {
-    console.error(`[COMMANDE /${interaction.commandName}]`, err);
+    console.error(`[COMMANDE ${invocation}]`, err);
+    if (err?.isPrefixUsage) {
+      return safeError(
+        interaction,
+        [err.message, err.usage ? `Syntaxe : \`${err.usage}\`` : null].filter(Boolean).join('\n\n'),
+        'Commande incomplète'
+      );
+    }
     await safeError(interaction, 'Une erreur est survenue pendant l’exécution de la commande.');
     await sendLog(client, {
       action: 'bot.error',
@@ -224,4 +311,4 @@ process.on('uncaughtException', (err) => {
   console.error('[PROCESS] Exception non gérée :', err);
 });
 
-module.exports = { client, startBot, registerCommands };
+module.exports = { startBot, registerCommands, getClient: () => client };

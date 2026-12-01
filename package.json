@@ -10,7 +10,7 @@
     "dev": "node --watch mizak-palace/bot.js",
     "deploy:commands": "node mizak-palace/bot/deploy-commands.js",
     "db:init": "node mizak-palace/db.js",
-    "check": "node --check mizak-palace/server.js && node --check mizak-palace/db.js && node --check mizak-palace/bot.js"
+    "check": "node --check mizak-palace/server.js && node --check mizak-palace/db.js && node --check mizak-palace/bot.js && node --check mizak-palace/bot/index.js && node --check mizak-palace/bot/lib/prefix.js"
   },
   "dependencies": {
     "better-sqlite3": "^12.2.0",
