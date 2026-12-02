@@ -16,6 +16,7 @@
  *   POST /api/v1/login                { key, hwid, ip? }
  *   POST /api/v1/validate             { token }
  *   POST /api/v1/reset                { key }
+ *   POST /api/v1/client/event         { event }  (Bearer token loader)
  *   GET  /api/v1/stock
  *   GET  /api/v1/status
  *
@@ -647,7 +648,17 @@ function safeBundleEntry(value) {
 function publicLicense(license, product) {
   return {
     key: license.key,
-    product: product ? { id: product.id, name: product.name, version: product.version, status: product.status } : null,
+    product: product
+      ? {
+          id: product.id,
+          slug: product.slug,
+          game: product.game,
+          name: product.name,
+          edition: product.edition,
+          version: product.version,
+          status: product.status,
+        }
+      : null,
     activated_at: license.activated_at,
     expires_at: license.expires_at,
     duration_days: license.duration_days,
@@ -677,6 +688,8 @@ function logToActivity(entry) {
     [/^license\.reset/, 'refresh-cw', 'HWID + IP réinitialisés'],
     [/^license\.bind/, 'monitor', 'Machine liée'],
     [/^license\./, 'key', 'Licence modifiée'],
+    [/^loader\.launch/, 'activity', 'Loader lancé'],
+    [/^loader\.close/, 'activity', 'Loader fermé'],
     [/^api\./, 'activity', 'Action API'],
   ];
   const match = rules.find((rule) => rule[0].test(action));
@@ -1534,6 +1547,7 @@ function createApp() {
   // -------------------------------------------------------------------------
   app.post('/api/v1/login', rateLimit(30, 60_000), (req, res) => {
     const { key, hwid } = req.body || {};
+    const requestedProduct = String(req.body?.product || '').trim();
     const ip = req.body?.ip || getIp(req);
     if (!key || !hwid) {
       return res.status(400).json({ ok: false, error: 'Champs requis : key, hwid.' });
@@ -1550,6 +1564,22 @@ function createApp() {
     if (!license) {
       db.recordLoginAttempt(key, hwid, ip, false);
       return res.status(404).json({ ok: false, error: 'Cle introuvable.' });
+    }
+    if (requestedProduct) {
+      const requested = db.getProductById(license.product_id);
+      const matches =
+        requested &&
+        (requested.slug === requestedProduct ||
+          (String(requestedProduct).toLowerCase() === 'robrun-lifetime' &&
+            String(requested.game || '').toLowerCase() === 'robrun'));
+      if (!matches) {
+        db.recordLoginAttempt(key, hwid, ip, false);
+        return res.status(403).json({
+          ok: false,
+          code: 'wrong_product',
+          error: 'Cette cle ne correspond pas au loader demande.',
+        });
+      }
     }
     if (db.isUserBlacklisted(license.discord_id)) {
       db.recordLoginAttempt(key, hwid, ip, false);
@@ -1589,6 +1619,33 @@ function createApp() {
     const result = db.clientReset(key, null);
     if (!result.ok) return res.status(403).json({ ok: false, code: result.code, error: result.message });
     return res.json({ ok: true, license: publicLicense(result.license, db.getProductById(result.license.product_id)) });
+  });
+
+  app.post('/api/v1/client/event', rateLimit(120, 60_000), (req, res) => {
+    const auth = String(req.headers.authorization || '');
+    const token = auth.toLowerCase().startsWith('bearer ') ? auth.slice(7).trim() : '';
+    const payload = verifyToken(token);
+    if (!payload) return res.status(401).json({ ok: false, error: 'Token invalide ou expire.' });
+
+    const license = db.findLicense(payload.lid);
+    if (!license) return res.status(404).json({ ok: false, error: 'Licence introuvable.' });
+    if (db.licenseState(license) !== 'active') {
+      return res.status(403).json({ ok: false, error: 'Licence inactive.' });
+    }
+
+    const event = String(req.body?.event || '').trim();
+    const allowed = new Set(['loader.launch', 'loader.close']);
+    if (!allowed.has(event)) {
+      return res.status(400).json({ ok: false, error: 'Evenement inconnu.' });
+    }
+
+    const product = db.getProductById(license.product_id);
+    const loaderProduct = String(req.body?.product || '').slice(0, 40);
+    const details = [event, product ? product.name : 'produit inconnu', loaderProduct]
+      .filter(Boolean)
+      .join(' - ');
+    db.log(event, license.discord_id, details, 'info', license.key);
+    return res.json({ ok: true });
   });
 
   // -------------------------------------------------------------------------

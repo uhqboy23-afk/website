@@ -223,6 +223,21 @@ Pour un pack, le manifeste expose aussi `kind: "bundle"`, `fileCount` et `entry`
 
 > `LOADER_KEY` est embarquée dans le loader. Un utilisateur très motivé peut l'extraire d'un binaire non protégé : ajouter obfuscation, signature et vérification côté loader si nécessaire. Ne jamais mettre cette clé dans le JavaScript du site public.
 
+### Authentification du loader (API Mizak)
+
+Le loader MIZAK PALACE n'utilise plus KeyAuth : il valide les clés directement sur l'API Railway.
+
+| Endpoint | Corps | Rôle |
+| --- | --- | --- |
+| `POST /api/v1/login` | `{ key, hwid, product }` | Active la clé, lie le HWID et renvoie un token de 12 h |
+| `POST /api/v1/validate` | `{ token }` | Vérifie le token et l'état de la licence au redémarrage |
+| `POST /api/v1/reset` | `{ key }` | Réinitialise le HWID (limite et cooldown configurables) |
+| `POST /api/v1/client/event` | `{ event, product }` + `Authorization: Bearer <token>` | Journalise `loader.launch` et `loader.close` dans l'activité admin |
+
+Le champ `product` vaut `robrun-lifetime` : une clé d'un autre produit est refusée **avant** toute activation et n'est donc pas liée au poste. La réponse `login` expose `license.product.slug`, `license.product.game`, `expires_at` et `reset_count`, ce qui permet au loader d'afficher le produit, l'échéance et le bouton **Reset HWID**.
+
+Les erreurs sont renvoyées avec un `code` stable : `not_found`, `expired`, `banned`, `locked`, `frozen`, `hwid_mismatch`, `wrong_product`, `cooldown`, `limit`, `unavailable`. Le loader les traduit en messages utilisateur.
+
 ---
 
 ## 9. Commandes, utilisateurs, lookup et logs
