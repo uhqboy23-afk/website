@@ -1547,7 +1547,7 @@ function createApp() {
   // -------------------------------------------------------------------------
   app.post('/api/v1/login', rateLimit(30, 60_000), (req, res) => {
     const { key, hwid } = req.body || {};
-    const requestedProduct = String(req.body?.product || '').trim();
+    const requestedProduct = String(req.body?.product || '').trim().slice(0, 64);
     const ip = req.body?.ip || getIp(req);
     if (!key || !hwid) {
       return res.status(400).json({ ok: false, error: 'Champs requis : key, hwid.' });
